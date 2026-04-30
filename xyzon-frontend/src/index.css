@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@keyframes float {
+  0%   { transform: translateY(0px) scale(1); }
+  50%  { transform: translateY(-10px) scale(1.02); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@layer components{
+  .contact-interset-button{
+    @apply  w-max bg-[#eef0f8] p-2 rounded-4xl text-sm text-[#00005094]
+  }
+  .contact-interset-button:hover{
+    @apply bg-orange-100 text-orange-400
+  }
+  .contact-interset-button-selected{
+    @apply bg-orange-500 text-white shadow-xs shadow-orange-600
+  }
+}
+.links.active::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -4px;         
+  width: 40%;           
+  height:2px;          
+  background: currentColor;
+  border-radius: 2px;
+  transition: width .18s ease, bottom .18s ease;
+}
+.links:link,.links:visited{
+    color:black;
+    position: relative;
+    text-decoration: none;
+    position: relative; 
+}
